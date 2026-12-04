@@ -1,0 +1,182 @@
+<ng-template #badges>
+  <a class="store dark" href="#"><img class="ico" src="img/apple.png" alt=""><span><small>Télécharger dans</small><b>l'App Store</b></span></a>
+  <a class="store dark" href="#"><img class="ico" src="img/play.png" alt=""><span><small>DISPONIBLE SUR</small><b>Google Play</b></span></a>
+</ng-template>
+
+<!-- NAV -->
+<div class="progress" [style.width.%]="progress()"></div>
+<header class="nav-wrap" [class.scrolled]="scrolled()">
+  <nav class="nav">
+    <a class="logo-img" href="#"><img src="img/logo.png" alt="Polel"></a>
+    <ul>
+      @for (n of nav; track n; let i = $index) {
+        <li><a href="#" [class.active]="i === 0">{{ n }}</a></li>
+      }
+    </ul>
+    <a class="btn-orange" href="#">Télécharger l'app</a>
+    <button class="burger" type="button" [class.open]="menuOpen()" (click)="menuOpen.set(!menuOpen())" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" [class.open]="menuOpen()">
+    @for (n of nav; track n) { <a href="#" (click)="menuOpen.set(false)">{{ n }}</a> }
+    <a class="btn-orange" href="#" (click)="menuOpen.set(false)">Télécharger l'app</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text" reveal>
+    <span class="pill">✦ N°1 du dépannage auto à Dakar</span>
+    <h1>Dépannage auto <em>à la demande</em>, partout à Dakar</h1>
+    <h3>Un service simple, rapide et sécurisé</h3>
+    <p>POLEL est une application mobile qui met en relation les conducteurs en panne avec des mécaniciens vérifiés autour d'eux. Qu'il s'agisse d'une <b>batterie à plat</b>, d'un <b>pneu crevé</b> ou d'un <b>remorquage</b>, POLEL s'appuie sur les pros déjà présents dans votre quartier.</p>
+    <div class="stores"><ng-container *ngTemplateOutlet="badges"></ng-container></div>
+    <div class="social">
+      <img class="avs-img" src="img/avatars.png" alt="">
+      <b>+12 000</b><small>conducteurs et mécaniciens actifs</small>
+    </div>
+  </div>
+  <div class="hero-visual" reveal>
+    <img class="hero-img" src="img/hero.png" alt="Conductrice et mécanicien montrant l'application POLEL">
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee">
+  <div class="m-logo"><img src="img/logo2.png" alt="Polel"></div>
+  <div class="m-track">
+    @for (m of marqueeLoop; track $index) {
+      <span>{{ m }}</span><em>✦</em>
+    }
+  </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download">
+  <div class="dl-text" reveal>
+    <h2>Téléchargez <em>l'app POLEL</em> et roulez l'esprit tranquille</h2>
+    <p>Rapide, fiable et pensée pour Dakar : signalez votre panne à la voix, comparez les pros et suivez leur arrivée en temps réel.</p>
+    <div class="stats">
+      @for (s of stats; track s.l) { <div><b [countUp]="s.n" [suffix]="s.s"></b><small>{{ s.l }}</small></div> }
+    </div>
+  </div>
+  <div class="qr-card light" reveal>
+    <h4>POLEL · Conducteurs</h4><small>iOS 15+ · Android 8+</small>
+    <a class="btn-orange sm" href="#">Télécharger</a>
+    <div class="qr-row">
+      <img class="qr" src="img/qr1.png" alt="QR code">
+      <span>Scannez<br>pour installer</span>
+    </div>
+  </div>
+  <div class="qr-card green" reveal>
+    <h4>POLEL Pro · Mécaniciens</h4><small>iOS 15+ · Android 8+</small>
+    <a class="btn-orange sm" href="#">Télécharger</a>
+    <div class="qr-row">
+      <img class="qr" src="img/qr2.png" alt="QR code">
+      <span>Scannez<br>pour installer</span>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="adv">
+  <div class="eyebrow">POURQUOI CHOISIR POLEL</div>
+  <h2>Des avantages <em>concrets</em><br>pour chaque panne</h2>
+  <div class="grid3">
+    @for (a of advantages; track a.t; let i = $index) {
+      <article class="adv-card" reveal [style.transition-delay.ms]="i * 120">
+        <span class="round">{{ a.i }}</span>
+        <h4>{{ a.t }}</h4><p>{{ a.d }}</p><a href="#">En savoir plus →</a>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <div class="steps-head">
+    <div><div class="eyebrow left">COMMENT ÇA MARCHE</div><h2>3 étapes, <em>zéro stress</em></h2></div>
+    <a class="btn-orange" href="#">Commencer maintenant</a>
+  </div>
+  <div class="grid3">
+    @for (s of steps; track s.n; let i = $index) {
+      <article class="step" reveal [style.transition-delay.ms]="i * 120">
+        <span class="badge">{{ s.n }}</span>
+        <h4>{{ s.t }}</h4><p>{{ s.d }}</p>
+        <div class="mini"><div><b>{{ s.a }}</b><small>{{ s.b }}</small></div><img class="wax" src="img/wax.png" alt=""></div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- INSIDE APP -->
+<section class="inside">
+  <div class="eyebrow green">À L'INTÉRIEUR DE L'APP</div>
+  <h2>Explorez <em>l'expérience POLEL</em><br>avant même de l'installer</h2>
+  <div class="phones">
+    @for (p of phones; track p) {
+      <div class="phone" [class.center]="p === 2" reveal [style.transition-delay.ms]="p * 90">
+        <img [src]="'img/phone' + (p + 1) + '.png'" alt="Écran de l'application POLEL">
+      </div>
+    }
+  </div>
+</section>
+
+<!-- TWO HEROES -->
+<section class="heroes">
+  <h2>Une app, <em>deux héros</em></h2>
+  <div class="grid2">
+    <article class="hcard orange" reveal>
+      <span class="chip">POLEL</span>
+      <h3>Pour les conducteurs</h3>
+      <ul>@for (p of driverPoints; track p) { <li><i></i>{{ p }}</li> }</ul>
+      <a class="btn-white" href="#">Télécharger POLEL →</a>
+    </article>
+    <article class="hcard green" reveal>
+      <span class="chip">POLEL Pro</span>
+      <h3>Pour les mécaniciens</h3>
+      <ul>@for (p of proPoints; track p) { <li><i></i>{{ p }}</li> }</ul>
+      <a class="btn-white" href="#">Devenir Pro →</a>
+    </article>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="reviews">
+  <div class="eyebrow">ILS ROULENT AVEC POLEL</div>
+  <h2>Ce qu'en disent <em>nos utilisateurs</em></h2>
+  <div class="grid3">
+    @for (r of reviews; track r.n; let i = $index) {
+      <article class="review" reveal [style.transition-delay.ms]="i * 120">
+        <div class="stars">{{ stars }}</div>
+        <p>{{ r.t }}</p>
+        <div class="who"><img [src]="r.img" alt=""><div><b>{{ r.n }}</b><small>{{ r.r }}</small></div></div>
+      </article>
+    }
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-wrap">
+  <div class="cta-box" reveal>
+    <div><h2>En panne ? On arrive.</h2><p>Le bon pro, là où la route s'arrête. Téléchargez POLEL gratuitement.</p></div>
+    <div class="stores"><ng-container *ngTemplateOutlet="badges"></ng-container></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-top">
+    <div class="f-brand">
+      <a class="logo" href="#">Polel<i></i></a>
+      <p>Le bon pro, là où la route s'arrête. Dakar · Pikine · Thiaroye · Guédiawaye.</p>
+    </div>
+    <div class="f-cols">
+      <div><b>Produit</b><a href="#">Conducteurs</a><a href="#">POLEL Pro</a><a href="#">Tarifs</a><a href="#">Sécurité</a></div>
+      <div><b>Entreprise</b><a href="#">À propos</a><a href="#">Carrières</a><a href="#">Presse</a><a href="#">Contact</a></div>
+      <div><b>Aide</b><a href="#">Centre d'aide</a><a href="#">Conditions</a><a href="#">Confidentialité</a><a href="#">+221 33 000 00 00</a></div>
+    </div>
+  </div>
+  <div class="copy">© 2026 POLEL · Tous droits réservés</div>
+</footer>
